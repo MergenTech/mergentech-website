@@ -21,7 +21,7 @@ export default defineConfig({
       // De hoofdpagina (/) stuurt alleen door naar /nl/ en staat op noindex: niet in de sitemap.
       filter: (page) =>
         new URL(page).pathname !== base && !page.includes('/admin/') && !page.includes('/bedankt/') &&
-        !page.includes('/kelime-zirvesi/indir/'),
+        !page.includes('/kelime-zirvesi/indir/') && !page.includes('/kelimezirvesi/'),
       // Taalversies gelijk aan de <link rel="alternate"> in de pagina's: zonder /, met x-default (nl).
       serialize(item) {
         if (item.links) {
