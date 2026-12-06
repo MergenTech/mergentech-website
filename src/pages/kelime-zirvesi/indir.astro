@@ -1,0 +1,79 @@
+---
+// Kelime Zirvesi: one download link for social profiles and the Facebook "Play game" button.
+// iPhone/iPad -> App Store, Android -> Google Play, anything else sees both buttons.
+// Optional ?k=<source> (e.g. ?k=facebook) is passed to Google Play as utm_source.
+import { url } from '../../lib/i18n';
+import product from '../../content/products/kelime-zirvesi.json';
+
+const appStore = product.app_store_url;
+const play = product.play_url;
+const abs = (p: string) => new URL(url(p), Astro.site).href;
+const canonical = abs('/kelime-zirvesi/indir/');
+const ogImage = abs('/kelime-zirvesi-og.png');
+const icon = url(product.icon);
+const title = 'Kelime Zirvesi — Rakibe karşı Türkçe çengel bulmaca';
+const description = 'Sırayla harf koy, kelimeyi bitiren bonusu kapsın. Ücretsiz: App Store ve Google Play.';
+const redirect = `(function(){try{
+var ua=navigator.userAgent||'';
+var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var android=/Android/i.test(ua);
+var k=(new URLSearchParams(location.search).get('k')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,30);
+var play=${JSON.stringify(play)}+(k?'&referrer='+encodeURIComponent('utm_source='+k+'&utm_medium=social'):'');
+if(ios){location.replace(${JSON.stringify(appStore)});}
+else if(android){location.replace(play);}
+}catch(e){}})();`;
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href={icon} type="image/png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="Kelime Zirvesi" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b1a33" />
+  <script is:inline set:html={redirect}></script>
+  <style is:inline>
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%}
+    body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;
+      background:linear-gradient(160deg,#1c3358 0%,#0b1a33 100%);color:#f6ecd9;
+      font-family:Georgia,'Times New Roman',serif;text-align:center}
+    main{max-width:420px;width:100%}
+    img{width:120px;height:120px;border-radius:27px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+    h1{font-size:40px;line-height:1.15;margin:26px 0 8px}
+    p{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;margin:0}
+    .tag{font-size:14px;font-weight:700;letter-spacing:.14em;color:rgba(246,236,217,.75)}
+    .btns{display:flex;flex-direction:column;gap:12px;margin:34px 0 18px}
+    a.btn{display:block;padding:16px 20px;border-radius:999px;font:700 18px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+      text-decoration:none;background:#f2c27a;color:#2a1a10}
+    a.btn.alt{background:transparent;color:#f6ecd9;box-shadow:inset 0 0 0 2px rgba(246,236,217,.55)}
+    a.btn:focus-visible{outline:3px solid #f6ecd9;outline-offset:3px}
+    .note{font-size:15px;color:rgba(246,236,217,.75)}
+  </style>
+</head>
+<body>
+  <main>
+    <img src={icon} alt="" />
+    <h1>Kelime Zirvesi</h1>
+    <p class="tag">RAKİBE KARŞI ÇENGEL BULMACA</p>
+    <div class="btns">
+      <a class="btn" href={appStore}>App Store'dan indir</a>
+      <a class="btn alt" href={play}>Google Play'den indir</a>
+    </div>
+    <p class="note">Ücretsiz · iPhone, iPad ve Android</p>
+  </main>
+</body>
+</html>
